@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b12" />
+    <meta name="description" content="Turn a script or scene idea into a cinematic AI-generated video." />
+    <link rel="icon" href="data:," />
+    <title>FrameForge — AI Video Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-icon">F</span><span>frameforge<span class="brand-dot">.</span></span></a>
+      <nav><a href="#create">Create</a><a href="#how">How it works</a></nav>
+      <button class="settings-button" id="settingsOpen" type="button" aria-label="Open settings">⚙ <span>Settings</span></button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="pill"><span class="pulse"></span> AI VIDEO STUDIO</div>
+        <h1>Make your story<br /><span>impossible to ignore.</span></h1>
+        <p>Turn a script or a spark of an idea into a cinematic AI video.</p>
+        <div class="hero-tags"><span>✦ Cinematic 3D</span><span>◈ Prompt to video</span><span>⌁ Built for stories</span></div>
+      </section>
+
+      <section class="workspace" id="create">
+        <div class="editor">
+          <div class="section-head"><div><span class="step">01</span><h2>Build your scene</h2></div><span class="private-note">Your prompt stays yours</span></div>
+          <label for="story">SCRIPT OR SCENE IDEA</label>
+          <textarea id="story" maxlength="6000" placeholder="A lone astronaut discovers a glowing garden beneath the ice of Europa. The camera glides through crystalline arches as tiny lights awaken..."></textarea>
+          <div class="field-footer"><span>Describe the action, setting, characters, and mood.</span><span id="charCount">0 / 6000</span></div>
+
+          <div class="controls">
+            <div class="control">
+              <label for="look">VISUAL DIRECTION</label>
+              <select id="look">
+                <option value="Cinematic 3D animation">Cinematic 3D</option>
+                <option value="Photorealistic cinematic video">Photoreal</option>
+                <option value="Stylized animated short film">Stylized animation</option>
+                <option value="Epic fantasy cinematic video">Fantasy epic</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="format">FRAME</label>
+              <select id="format" aria-label="Aspect ratio">
+                <option value="16:9">Landscape · 16:9</option>
+                <option value="9:16">Portrait · 9:16</option>
+                <option value="1:1">Square · 1:1</option>
+              </select>
+            </div>
+          </div>
+          <p class="model-note">Video length, aspect ratio, and quality depend on the connected model.</p>
+          <button class="generate" id="generate" type="button"><span>✦</span> Generate video <span class="arrow">→</span></button>
+          <p class="cost-note">Generation uses your connected AI provider and may incur charges.</p>
+        </div>
+
+        <aside class="preview">
+          <div class="preview-top"><span>YOUR CANVAS</span><span class="live"><i></i> READY</span></div>
+          <div class="canvas" id="canvas">
+            <div class="canvas-art"><span class="orb"></span><span class="horizon"></span><span class="mountain m1"></span><span class="mountain m2"></span><span class="star s1">✦</span><span class="star s2">·</span><span class="star s3">✧</span></div>
+            <div class="canvas-overlay" id="canvasOverlay">
+              <div class="play-icon">▶</div><strong>Your film starts here</strong><small>Write a scene and bring it to life</small>
+            </div>
+            <video id="video" controls playsinline hidden></video>
+          </div>
+          <div class="status" id="status" aria-live="polite"><span class="status-dot"></span><span id="statusText">Waiting for your first scene</span></div>
+          <div class="progress" id="progress" hidden><div id="progressBar"></div></div>
+          <div class="preview-footer"><span>AI GENERATED PREVIEW</span><span id="durationLabel">16:9</span></div>
+        </aside>
+      </section>
+
+      <section class="how" id="how">
+        <div><span class="step">02</span><h2>From words to worlds</h2><p>Write a scene, choose a look, and let your connected video model create the first cut.</p></div>
+        <div class="how-card"><b>01</b><strong>Describe the moment</strong><small>Script, scene, or simple prompt</small></div>
+        <div class="how-card"><b>02</b><strong>Pick the visual mood</strong><small>Cinematic 3D and more</small></div>
+        <div class="how-card"><b>03</b><strong>Generate & preview</strong><small>Watch the result right here</small></div>
+      </section>
+    </main>
+    <footer><span>FRAMEFORGE</span><span>Stories made with imagination + AI</span></footer>
+
+    <dialog id="settings">
+      <form method="dialog" class="modal-head"><div><span class="step">SETUP</span><h2>Connect your studio</h2></div><button class="close" aria-label="Close settings">×</button></form>
+      <div class="modal-body">
+        <p>Connect the private backend that holds your Replicate API key. Don't put your provider key here.</p>
+        <label for="apiUrl">BACKEND URL</label><input id="apiUrl" type="url" placeholder="https://your-service.example.com" autocomplete="url" />
+        <label for="accessCode">APP ACCESS CODE</label><input id="accessCode" type="password" placeholder="Shared by the app owner" autocomplete="current-password" />
+        <p class="hint">These settings are saved only in this browser.</p>
+        <button id="saveSettings" class="generate" type="button">Save settings</button>
+      </div>
+    </dialog>
+    <script src="./app.js"></script>
+  </body>
+</html>
